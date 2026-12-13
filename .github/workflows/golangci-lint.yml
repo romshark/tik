@@ -15,11 +15,10 @@ jobs:
     name: lint
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v7
       - uses: actions/setup-go@v7
         with:
-          go-version: "1.27.2"
-          check-latest: true
-      - uses: actions/checkout@v7
+          go-version-file: tik-go/go.mod
       - name: golangci-lint
         uses: golangci/golangci-lint-action@v9
         with:
@@ -29,11 +28,10 @@ jobs:
     name: lint (cheatsheet)
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v7
       - uses: actions/setup-go@v7
         with:
-          go-version: "1.27.2"
-          check-latest: true
-      - uses: actions/checkout@v7
+          go-version-file: cheatsheet/go.mod
       - name: golangci-lint
         uses: golangci/golangci-lint-action@v9
         with:

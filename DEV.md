@@ -5,7 +5,7 @@
 - `cheatsheet/`: site generator (Go + templ) for the landing page and the cheatsheet.
 - `site/`: GitHub Pages root with the shared theme and the generated (uncommitted) pages.
 
-Requires Go 1.27.2 (as in CI) and [golangci-lint](https://golangci-lint.run).
+Requires Go 1.27.5 (CI reads it from each module's `go.mod`) and [golangci-lint](https://golangci-lint.run).
 
 ## tik-go
 

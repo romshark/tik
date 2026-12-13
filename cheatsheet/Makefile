@@ -1,4 +1,4 @@
-TEMPL = go run github.com/a-h/templ/cmd/templ@v0.3.1070
+TEMPL = go run github.com/a-h/templ/cmd/templ@v0.3.1118
 
 all: gomod templ gendist
 

@@ -54,11 +54,10 @@ jobs:
         with:
           # Tags determine the spec version the landing page links to.
           fetch-depth: 0
-      - name: Install Go 1.27.2
+      - name: Install Go
         uses: actions/setup-go@v7
         with:
-          go-version: "1.27.2"
-          check-latest: true
+          go-version-file: cheatsheet/go.mod
           cache-dependency-path: cheatsheet/go.sum
       - name: Generate site
         working-directory: cheatsheet
