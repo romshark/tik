@@ -221,6 +221,16 @@ func TestParse(t *testing.T) {
 	f(t, `\ntext after\n\t\\\n`,
 		Token{`\ntext after\n\t\\n`, tik.TokenTypeLiteral},
 	)
+	f(t, `{# \{files\}}`,
+		Token{"{#", tik.TokenTypeCardinalPluralStart},
+		Token{` {files}`, tik.TokenTypeLiteral},
+		Token{"}", tik.TokenTypeCardinalPluralEnd},
+	)
+	f(t, `{# files\\}`,
+		Token{"{#", tik.TokenTypeCardinalPluralStart},
+		Token{` files\`, tik.TokenTypeLiteral},
+		Token{"}", tik.TokenTypeCardinalPluralEnd},
+	)
 
 	// Sequence of escaped reverse solidus.
 	f(t, `before \\\\{time-medium} after`,
@@ -497,6 +507,20 @@ func TestICUTranslator(t *testing.T) {
 	f(t, `Message`, `[context] Message`)
 	// Context
 	f(t, `Текст сообщения.`, `[текст контекста] Текст сообщения.`)
+
+	// Escaped braces are quoted, a run of them in one quoted section.
+	f(t, `Use '{'curly'}' braces`, `Use \{curly\} braces`)
+	f(t, `Close with '}'`, `Close with \}`)
+	f(t, `'{{'double'}}'`, `\{\{double\}\}`)
+	f(t, `'{'{var0}'}'`, `\{{text}\}`)
+	f(t, `'''{'quoted'}'''`, `'\{quoted\}'`)
+	f(t, `back\slash '{'`, `back\\slash \{`)
+	f(t, `{var0, plural, other {# '{'files'}'}}`, `{# \{files\}}`)
+
+	// # is quoted only in a plural, where it stands for the number.
+	f(t, `Use # here`, `Use # here`)
+	f(t, `{var0, plural, other {# issues tagged '#'bug}}`, `{# issues tagged #bug}`)
+	f(t, `{var0, plural, other {# '#{'tags'}'}}`, `{# #\{tags\}}`)
 }
 
 func FuzzTokenize(f *testing.F) {

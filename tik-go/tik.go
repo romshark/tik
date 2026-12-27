@@ -267,13 +267,13 @@ func (t *Tokenizer) Tokenize(buffer Tokens, s string, c Config) (Tokens, ParseEr
 
 			iDir += offset
 			if s[iDir] == '}' {
-				// A dangling } must be escaped if it was meant to just be a literal '}'.
+				// A } meant as a literal '}' must be escaped, in a plural too.
+				if isEscaped(s, iDir-1) {
+					// Escaped, continue reading literal.
+					offset = iDir + 1
+					continue
+				}
 				if !inPluralDirective {
-					if isEscaped(s, iDir-1) {
-						// Escaped, continue reading literal.
-						offset = iDir + 1
-						continue
-					}
 					return nil, err(iDir, ErrUnexpClosure)
 				}
 				if literalOffset != iDir {

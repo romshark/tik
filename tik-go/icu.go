@@ -26,6 +26,35 @@ func (i *ICUTranslator) write(s string) { _, _ = i.b.WriteString(s) }
 
 var replacerEscapeQuote = strings.NewReplacer("'", "''")
 
+// writeLiteral writes s escaped for ICU: apostrophes are doubled and
+// syntax characters are quoted, e.g. "{a}" becomes "'{'a'}'".
+// # is only special inside a plural.
+func (i *ICUTranslator) writeLiteral(s string, inPlural bool) {
+	syntax := "{}"
+	if inPlural {
+		syntax = "{}#"
+	}
+	if !strings.ContainsAny(s, syntax) {
+		_, _ = replacerEscapeQuote.WriteString(&i.b, s)
+		return
+	}
+	quoted := false
+	for j := 0; j < len(s); j++ {
+		c := s[j]
+		if isSyntax := strings.IndexByte(syntax, c) != -1; isSyntax != quoted {
+			i.b.WriteByte('\'')
+			quoted = isSyntax
+		}
+		if c == '\'' {
+			i.b.WriteByte('\'')
+		}
+		i.b.WriteByte(c)
+	}
+	if quoted {
+		i.b.WriteByte('\'')
+	}
+}
+
 // TIK2ICUBuf similar TIK2ICU but gives temporary access to the internal buffer
 // to avoid string allocation if only a temporary byte slice is needed.
 // This function can be used instead TIK2ICU to achieve efficiency when possible
@@ -38,13 +67,12 @@ func (i *ICUTranslator) TIK2ICUBuf(
 	i.b.Reset()
 
 	positionalIndex := 0
+	inPlural := false
 
 	for _, token := range tik.Tokens {
 		switch token.Type {
 		case TokenTypeLiteral:
-			s := token.String(tik.Raw)
-			s = replacerEscapeQuote.Replace(s)
-			i.write(s)
+			i.writeLiteral(token.String(tik.Raw), inPlural)
 		case TokenTypeText, TokenTypeTextWithGender:
 			pos := positionalIndex
 			positionalIndex++
@@ -127,6 +155,7 @@ func (i *ICUTranslator) TIK2ICUBuf(
 		case TokenTypeCardinalPluralStart:
 			pos := positionalIndex
 			positionalIndex++
+			inPlural = true
 
 			i.write("{") // Start plural block.
 			i.writePositionalPlaceholder(pos, "")
@@ -135,6 +164,7 @@ func (i *ICUTranslator) TIK2ICUBuf(
 			i.write("#") // Number placeholder.
 
 		case TokenTypeCardinalPluralEnd:
+			inPlural = false
 			i.write("}}") // Finish both other and plural blocks.
 		}
 	}
