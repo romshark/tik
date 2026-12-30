@@ -289,6 +289,13 @@ func TestParseErr(t *testing.T) {
 	f(t, tik.ErrUnclosedPlaceholder, `{`, `unexpected EOF: {`)
 	f(t, tik.ErrUnclosedPlaceholder, `{x`, `unexpected EOF: {x`)
 	f(t, tik.ErrUnclosedPlaceholder, `{{`, `unexpected EOF: {{`)
+	f(t, tik.ErrUnclosedPlaceholder, `{# files`, `unclosed plural: {# files`)
+	f(t, tik.ErrUnclosedPlaceholder, `{# from {text}`, `unclosed plural: {# from {text}`)
+	f(t, tik.ErrUnclosedPlaceholder, `{# from {text} to`,
+		`unclosed plural: {# from {text} to`)
+	f(t, tik.ErrUnclosedPlaceholder, `{# files \}`, `unclosed plural: {# files \}`)
+	f(t, tik.ErrUnclosedPlaceholder, `{# in {text}`,
+		`second unclosed plural: {# files} {# in {text}`)
 	f(t, tik.ErrNestedPluralization, `{# folders}}`, `nested pluralization: {# messages in {# folders}}`)
 	f(t, tik.ErrCardinalPluralEmpty, ` }`, `empty pluralization: {# }`)
 	f(t, tik.ErrCardinalPluralEmpty, "\t}", "empty pluralization: {#\t}")

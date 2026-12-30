@@ -21,6 +21,7 @@ This document is the normative specification for the Textual Internationalizatio
   - [String Placeholders](#string-placeholders)
     - [String Placeholders with Gender](#string-placeholders-with-gender)
 - [ICU Encoding](#icu-encoding)
+  - [Literal Text](#literal-text)
   - [Positional Argument Mapping](#positional-argument-mapping)
 - [Configuration Guidelines](#configuration-guidelines)
   - [Domains](#domains)
@@ -345,6 +346,18 @@ Encodes to the following ICU:
 ```
 {var0, plural, other{# messages}} in {var1, plural, other{# groups}}
 ```
+
+### Literal Text
+
+The text around placeholders becomes literal ICU text. An apostrophe `'` doubles to `''`. The escaped `\\` becomes a single `\`, which has no special meaning in ICU. The escaped braces `\{` and `\}` become the quoted `'{'` and `'}'`, and a run of them shares one quoted section. In a cardinal pluralization, where ICU reads `#` as the number, a `#` of the text becomes the quoted `'#'`:
+
+| TIK                      | ICU                                              |
+| :----------------------- | :----------------------------------------------- |
+| `it's {text}`            | `it''s {var0}`                                   |
+| `C:\\temp`               | `C:\temp`                                        |
+| `Use \{curly\} braces`   | `Use '{'curly'}' braces`                         |
+| `\{\{double\}\}`         | `'{{'double'}}'`                                 |
+| `{# issues tagged #bug}` | `{var0, plural, other {# issues tagged '#'bug}}` |
 
 ### Positional Argument Mapping
 

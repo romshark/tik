@@ -149,6 +149,7 @@ type Tokenizer struct{}
 // Tokenize appends all tokens from input to buffer and returns the buffer.
 func (t *Tokenizer) Tokenize(buffer Tokens, s string) (Tokens, ParseError) {
 	inPluralDirective := false
+	pluralStart := 0 // Index of the open plural.
 	offset := 0
 
 	// Skip prefix spaces.
@@ -234,6 +235,9 @@ func (t *Tokenizer) Tokenize(buffer Tokens, s string) (Tokens, ParseError) {
 			iDir = strings.IndexAny(s[offset:], "{}")
 			if iDir == -1 {
 				// There is no next directive.
+				if inPluralDirective {
+					return nil, err(pluralStart, ErrUnclosedPlaceholder)
+				}
 				if literalOffset != len(s) {
 					// End of string literal.
 					indexEnd := len(s)
@@ -327,7 +331,7 @@ func (t *Tokenizer) Tokenize(buffer Tokens, s string) (Tokens, ParseError) {
 			if inPluralDirective {
 				return nil, err(iDir, ErrNestedPluralization)
 			}
-			inPluralDirective = true
+			inPluralDirective, pluralStart = true, iDir
 			// +1 for the '{'.
 			buffer = append(buffer, Token{
 				IndexStart: iDir,
