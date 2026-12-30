@@ -9,14 +9,6 @@ package main
 import "github.com/a-h/templ"
 import templruntime "github.com/a-h/templ/runtime"
 
-// The example call is split into Go strings because templ collapses
-// whitespace in text, even inside <pre>.
-const (
-	exampleCallStart = "reader.String(\n\t`"
-	exampleTIK       = "You have {# unread messages}."
-	exampleCallEnd   = "`,\n\tunreadCount,\n)"
-)
-
 func landingPage(specVersion string) templ.Component {
 	return templruntime.GeneratedTemplate(func(templ_7745c5c3_Input templruntime.GeneratedComponentInput) (templ_7745c5c3_Err error) {
 		templ_7745c5c3_W, ctx := templ_7745c5c3_Input.Writer, templ_7745c5c3_Input.Context
@@ -34,72 +26,321 @@ func landingPage(specVersion string) templ.Component {
 		}
 		ctx = templ.InitializeContext(ctx)
 		ctx = templ.ClearChildren(ctx)
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 1, "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>TIK - Textual Internationalization Key</title><meta name=\"description\" content=\"A TIK is a translation key you write directly in your source code, as the message text itself.\"><link rel=\"stylesheet\" href=\"theme.css\"><script src=\"theme.js\"></script><style>\n\t\t\tbody {\n\t\t\t\tmargin: 0;\n\t\t\t\tpadding: 4rem 1rem;\n\t\t\t\tfont-family: sans-serif;\n\t\t\t\tline-height: 1.6;\n\t\t\t\tbackground-color: var(--background);\n\t\t\t\tcolor: var(--foreground);\n\t\t\t}\n\n\t\t\tmain {\n\t\t\t\tmax-width: 40rem;\n\t\t\t\tmargin: auto;\n\t\t\t}\n\n\t\t\th1 {\n\t\t\t\tmargin: 0;\n\t\t\t\tfont-size: 2.5rem;\n\t\t\t}\n\n\t\t\t.subtitle {\n\t\t\t\tmargin-top: 0;\n\t\t\t\tcolor: var(--muted);\n\t\t\t}\n\n\t\t\tpre {\n\t\t\t\tpadding: .8rem 1rem;\n\t\t\t\tborder-radius: .5rem;\n\t\t\t\toverflow-x: auto;\n\t\t\t\ttab-size: 4;\n\t\t\t\tbackground-color: var(--code-background);\n\t\t\t\tcolor: var(--muted);\n\t\t\t}\n\n\t\t\tpre strong {\n\t\t\t\tcolor: var(--foreground);\n\t\t\t}\n\n\t\t\tnav {\n\t\t\t\tdisplay: flex;\n\t\t\t\tflex-wrap: wrap;\n\t\t\t\talign-items: center;\n\t\t\t\tgap: 1.5rem;\n\t\t\t\tmargin-top: 2rem;\n\t\t\t}\n\n\t\t\ta {\n\t\t\t\tcolor: var(--primary);\n\t\t\t}\n\n\t\t\ta.github {\n\t\t\t\tdisplay: inline-flex;\n\t\t\t\talign-items: center;\n\t\t\t\tgap: .4rem;\n\t\t\t}\n\n\t\t\ta.github svg {\n\t\t\t\twidth: 1.2em;\n\t\t\t\theight: 1.2em;\n\t\t\t}\n\n\t\t\ta.button {\n\t\t\t\tpadding: .6rem 1.2rem;\n\t\t\t\tborder-radius: .5rem;\n\t\t\t\tbackground-color: var(--primary);\n\t\t\t\tcolor: var(--primary-foreground);\n\t\t\t\tfont-weight: bold;\n\t\t\t\ttext-decoration: none;\n\t\t\t}\n\n\t\t\t/* Phones, including landscape: no extra space above the title. */\n\t\t\t@media (max-width: 30rem), (max-height: 30rem) {\n\t\t\t\tbody {\n\t\t\t\t\tpadding: 1rem;\n\t\t\t\t}\n\t\t\t}\n\n\t\t\t/* Narrow phones: fit the example and give the button its own row. */\n\t\t\t@media (max-width: 30rem) {\n\t\t\t\tpre {\n\t\t\t\t\tpadding: .8rem .6rem;\n\t\t\t\t\ttab-size: 2;\n\t\t\t\t}\n\n\t\t\t\tnav {\n\t\t\t\t\tjustify-content: center;\n\t\t\t\t\tgap: 1rem 1.5rem;\n\t\t\t\t}\n\n\t\t\t\ta.button {\n\t\t\t\t\tbox-sizing: border-box;\n\t\t\t\t\tflex-basis: 100%;\n\t\t\t\t\ttext-align: center;\n\t\t\t\t}\n\t\t\t}\n\t\t</style></head><body><main><h1>TIK</h1><p class=\"subtitle\">Textual Internationalization Key</p><p>A TIK is a translation key you write directly in your source code, as the message text itself:</p><pre><code>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 1, "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>TIK - Textual Internationalization Key</title><meta name=\"description\" content=\"A TIK is a translation key you write directly in your source code, as the message text itself.\"><link rel=\"stylesheet\" href=\"theme.css\"><script src=\"theme.js\"></script><style>\n\t\t\tbody {\n\t\t\t\tmargin: 0;\n\t\t\t\tpadding: 4rem 1rem;\n\t\t\t\tfont-family: sans-serif;\n\t\t\t\tline-height: 1.6;\n\t\t\t\tbackground-color: var(--background);\n\t\t\t\tcolor: var(--foreground);\n\t\t\t}\n\n\t\t\tmain {\n\t\t\t\tmax-width: 40rem;\n\t\t\t\tmargin: auto;\n\t\t\t}\n\n\t\t\th1 {\n\t\t\t\tmargin: 0;\n\t\t\t\tfont-size: 2.5rem;\n\t\t\t}\n\n\t\t\t.subtitle {\n\t\t\t\tmargin-top: 0;\n\t\t\t\tcolor: var(--muted);\n\t\t\t}\n\n\t\t\t.carousel {\n\t\t\t\tmargin: 1.5rem 0;\n\t\t\t}\n\n\t\t\t/* The slides share the rows of the track, so the name, description,\n\t\t\t   code and translations stay in place when the slide changes. */\n\t\t\t.track {\n\t\t\t\tposition: relative;\n\t\t\t\tdisplay: grid;\n\t\t\t\tgrid-template-rows: repeat(4, auto);\n\t\t\t\tgrid-auto-columns: 100%;\n\t\t\t\tcolumn-gap: 1rem;\n\t\t\t\toverflow-x: auto;\n\t\t\t\toverscroll-behavior-x: contain;\n\t\t\t\tscroll-snap-type: x mandatory;\n\t\t\t}\n\n\t\t\t.slide {\n\t\t\t\tdisplay: grid;\n\t\t\t\tgrid-row: 1 / -1;\n\t\t\t\tgrid-template-rows: subgrid;\n\t\t\t\tgrid-template-columns: minmax(0, 1fr);\n\t\t\t\tgrid-auto-flow: column;\n\t\t\t\tscroll-snap-align: start;\n\t\t\t\tscroll-snap-stop: always;\n\t\t\t}\n\n\t\t\t.slide h2 {\n\t\t\t\tmargin: 0;\n\t\t\t\tfont-size: 1.1rem;\n\t\t\t}\n\n\t\t\t.slide p {\n\t\t\t\tmargin: 0;\n\t\t\t\tcolor: var(--muted);\n\t\t\t}\n\n\t\t\tpre {\n\t\t\t\tmargin: .8rem 0 0;\n\t\t\t\tpadding: .8rem 1rem;\n\t\t\t\tborder-radius: .5rem;\n\t\t\t\twhite-space: pre-wrap;\n\t\t\t\toverflow-wrap: anywhere;\n\t\t\t\tbackground-color: var(--code-background);\n\t\t\t\tcolor: var(--muted);\n\t\t\t}\n\n\t\t\tpre strong {\n\t\t\t\tcolor: var(--foreground);\n\t\t\t}\n\n\t\t\t/* Padding instead of tabs also indents the wrapped lines. */\n\t\t\t.args {\n\t\t\t\tdisplay: block;\n\t\t\t\tpadding-left: 4ch;\n\t\t\t}\n\n\t\t\t/* Shows four and a half lines. The cut off line and the fade hint\n\t\t\t   at more, the bottom padding lets the last line scroll clear of it. */\n\t\t\t.translations {\n\t\t\t\theight: 4.5lh;\n\t\t\t\tmargin: .8rem 0 0;\n\t\t\t\tpadding: 0 1rem 1.5lh;\n\t\t\t\tbox-sizing: border-box;\n\t\t\t\toverflow-y: auto;\n\t\t\t\tscroll-snap-type: y mandatory;\n\t\t\t\tscrollbar-width: thin;\n\t\t\t\tlist-style: none;\n\t\t\t\tmask-image: linear-gradient(to top, transparent, black 1.5lh);\n\t\t\t}\n\n\t\t\t.translations li {\n\t\t\t\tdisplay: flex;\n\t\t\t\talign-items: baseline;\n\t\t\t\tgap: 1rem;\n\t\t\t\tscroll-snap-align: start;\n\t\t\t}\n\n\t\t\t.translations code,\n\t\t\t.language,\n\t\t\t.case {\n\t\t\t\tcolor: var(--muted);\n\t\t\t}\n\n\t\t\t/* The fixed widths align the texts. */\n\t\t\t.translations code {\n\t\t\t\tflex: 0 0 7ch;\n\t\t\t}\n\n\t\t\t.language {\n\t\t\t\tflex: 0 0 5.5rem;\n\t\t\t}\n\n\t\t\t.case {\n\t\t\t\tmargin-inline-start: .5rem;\n\t\t\t\tfont-size: .85em;\n\t\t\t\tfont-style: italic;\n\t\t\t\twhite-space: nowrap;\n\t\t\t}\n\n\t\t\t.controls {\n\t\t\t\tdisplay: flex;\n\t\t\t\tjustify-content: center;\n\t\t\t\talign-items: center;\n\t\t\t\tmargin-top: .5rem;\n\t\t\t}\n\n\t\t\t.controls button {\n\t\t\t\tbox-sizing: border-box;\n\t\t\t\theight: 1.5rem;\n\t\t\t\tpadding: .5rem;\n\t\t\t\tborder: 0;\n\t\t\t\tborder-radius: 1rem;\n\t\t\t\tbackground-color: transparent;\n\t\t\t\tcolor: var(--muted);\n\t\t\t\tcursor: pointer;\n\t\t\t}\n\n\t\t\t/* The padding enlarges the click area around the visible dot. */\n\t\t\t.controls .dot {\n\t\t\t\twidth: 1.5rem;\n\t\t\t\tbackground: color-mix(in srgb, var(--muted) 60%, transparent) linear-gradient(var(--primary), var(--primary)) 0 0 / 0 100% no-repeat;\n\t\t\t\tbackground-origin: content-box;\n\t\t\t\tbackground-clip: content-box;\n\t\t\t}\n\n\t\t\t.controls .dot[aria-current] {\n\t\t\t\twidth: 3rem;\n\t\t\t\tbackground-size: 100% 100%;\n\t\t\t}\n\n\t\t\t.controls .icon {\n\t\t\t\twidth: 1.5rem;\n\t\t\t\tpadding: .35rem;\n\t\t\t}\n\n\t\t\t.icon svg {\n\t\t\t\tdisplay: block;\n\t\t\t\twidth: 100%;\n\t\t\t\theight: 100%;\n\t\t\t}\n\n\t\t\t.controls .toggle {\n\t\t\t\tdisplay: none;\n\t\t\t}\n\n\t\t\t.carousel[data-playing] .play,\n\t\t\t.carousel:not([data-playing]) .pause {\n\t\t\t\tdisplay: none;\n\t\t\t}\n\n\t\t\t@media (scripting: enabled) {\n\t\t\t\t.track {\n\t\t\t\t\tscrollbar-width: none;\n\t\t\t\t}\n\t\t\t}\n\n\t\t\t@media (scripting: none) {\n\t\t\t\t.controls {\n\t\t\t\t\tdisplay: none;\n\t\t\t\t}\n\t\t\t}\n\n\t\t\t/* The current dot fills up while its slide is shown. The script moves\n\t\t\t   on to the next slide every time the dot is full. The animation\n\t\t\t   repeats to try again if the user interrupts the slide change. */\n\t\t\t@media (prefers-reduced-motion: no-preference) {\n\t\t\t\t.track {\n\t\t\t\t\tscroll-behavior: smooth;\n\t\t\t\t}\n\n\t\t\t\t.controls .toggle {\n\t\t\t\t\tdisplay: block;\n\t\t\t\t}\n\n\t\t\t\t.controls .dot {\n\t\t\t\t\ttransition: width .3s;\n\t\t\t\t}\n\n\t\t\t\t.carousel[data-playing] .dot[aria-current] {\n\t\t\t\t\tanimation: fill 10s linear infinite;\n\t\t\t\t}\n\n\t\t\t\t.track:focus-visible ~ .controls .dot,\n\t\t\t\t.track:has(:focus-visible) ~ .controls .dot {\n\t\t\t\t\tanimation-play-state: paused;\n\t\t\t\t}\n\t\t\t}\n\n\t\t\t/* Touch screens keep :hover after a tap. */\n\t\t\t@media (hover: hover) {\n\t\t\t\t.track:hover ~ .controls .dot {\n\t\t\t\t\tanimation-play-state: paused;\n\t\t\t\t}\n\t\t\t}\n\n\t\t\t@keyframes fill {\n\t\t\t\tfrom {\n\t\t\t\t\tbackground-size: 0 100%;\n\t\t\t\t}\n\t\t\t}\n\n\t\t\tnav {\n\t\t\t\tdisplay: flex;\n\t\t\t\tflex-wrap: wrap;\n\t\t\t\talign-items: center;\n\t\t\t\tgap: 1.5rem;\n\t\t\t\tmargin-top: 2rem;\n\t\t\t}\n\n\t\t\ta {\n\t\t\t\tcolor: var(--primary);\n\t\t\t}\n\n\t\t\ta.github {\n\t\t\t\tdisplay: inline-flex;\n\t\t\t\talign-items: center;\n\t\t\t\tgap: .4rem;\n\t\t\t}\n\n\t\t\ta.github svg {\n\t\t\t\twidth: 1.2em;\n\t\t\t\theight: 1.2em;\n\t\t\t}\n\n\t\t\ta.button {\n\t\t\t\tpadding: .6rem 1.2rem;\n\t\t\t\tborder-radius: .5rem;\n\t\t\t\tbackground-color: var(--primary);\n\t\t\t\tcolor: var(--primary-foreground);\n\t\t\t\tfont-weight: bold;\n\t\t\t\ttext-decoration: none;\n\t\t\t}\n\n\t\t\t/* Phones, including landscape: no extra space above the title. */\n\t\t\t@media (max-width: 30rem), (max-height: 30rem) {\n\t\t\t\tbody {\n\t\t\t\t\tpadding: 1rem;\n\t\t\t\t}\n\t\t\t}\n\n\t\t\t/* Narrow phones: fit the example and give the button its own row. */\n\t\t\t@media (max-width: 30rem) {\n\t\t\t\tpre {\n\t\t\t\t\tpadding: .8rem .6rem;\n\t\t\t\t}\n\n\t\t\t\t.args {\n\t\t\t\t\tpadding-left: 2ch;\n\t\t\t\t}\n\n\t\t\t\t.translations {\n\t\t\t\t\theight: 6.5lh;\n\t\t\t\t\tpadding-inline: .6rem;\n\t\t\t\t}\n\n\t\t\t\t.translations li {\n\t\t\t\t\tflex-wrap: wrap;\n\t\t\t\t\tgap: 0 .6rem;\n\t\t\t\t\tpadding-bottom: .5rem;\n\t\t\t\t}\n\n\t\t\t\t.translations code,\n\t\t\t\t.language {\n\t\t\t\t\tflex-basis: auto;\n\t\t\t\t}\n\n\t\t\t\t.translations .text {\n\t\t\t\t\tflex-basis: 100%;\n\t\t\t\t}\n\n\t\t\t\tnav {\n\t\t\t\t\tjustify-content: center;\n\t\t\t\t\tgap: 1rem 1.5rem;\n\t\t\t\t}\n\n\t\t\t\ta.button {\n\t\t\t\t\tbox-sizing: border-box;\n\t\t\t\t\tflex-basis: 100%;\n\t\t\t\t\ttext-align: center;\n\t\t\t\t}\n\t\t\t}\n\t\t</style></head><body><main><h1>TIK</h1><p class=\"subtitle\">Textual Internationalization Key</p><p>A TIK is a translation key you write directly in your source code, as the message text itself. TIK processors extract TIKs from the code and turn them into ICU messages for translation.</p>")
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		templ_7745c5c3_Err = carousel(scenarios).Render(ctx, templ_7745c5c3_Buffer)
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "<nav><a class=\"button\" href=\"cheatsheet/\">Cheatsheet</a> <a href=\"")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		var templ_7745c5c3_Var2 string
-		templ_7745c5c3_Var2, templ_7745c5c3_Err = templ.JoinStringErrs(exampleCallStart)
+		templ_7745c5c3_Var2, templ_7745c5c3_Err = templruntime.NewAttributeExpression("https://github.com/romshark/tik/blob/" + specVersion + "/SPECIFICATION.md").ResolveURL(ctx)
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `landing.templ`, Line: 126, Col: 33}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `landing.templ`, Line: 334, Col: 90}
 		}
-		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var2))
+		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var2)
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "<strong>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 3, "\">Specification ")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		var templ_7745c5c3_Var3 string
-		templ_7745c5c3_Var3, templ_7745c5c3_Err = templ.JoinStringErrs(exampleTIK)
+		templ_7745c5c3_Var3, templ_7745c5c3_Err = templ.JoinStringErrs(specVersion)
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `landing.templ`, Line: 126, Col: 55}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `landing.templ`, Line: 334, Col: 120}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var3))
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 3, "</strong>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 4, "</a> <a class=\"github\" href=\"https://github.com/romshark/tik\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656\"></path></svg> GitHub</a></nav></main></body></html>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		var templ_7745c5c3_Var4 string
-		templ_7745c5c3_Var4, templ_7745c5c3_Err = templ.JoinStringErrs(exampleCallEnd)
-		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `landing.templ`, Line: 126, Col: 82}
+		return nil
+	})
+}
+
+func carousel(scenarios []Scenario) templ.Component {
+	return templruntime.GeneratedTemplate(func(templ_7745c5c3_Input templruntime.GeneratedComponentInput) (templ_7745c5c3_Err error) {
+		templ_7745c5c3_W, ctx := templ_7745c5c3_Input.Writer, templ_7745c5c3_Input.Context
+		if templ_7745c5c3_CtxErr := ctx.Err(); templ_7745c5c3_CtxErr != nil {
+			return templ_7745c5c3_CtxErr
 		}
-		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var4))
-		if templ_7745c5c3_Err != nil {
-			return templ_7745c5c3_Err
+		templ_7745c5c3_Buffer, templ_7745c5c3_IsBuffer := templruntime.GetBuffer(templ_7745c5c3_W)
+		if !templ_7745c5c3_IsBuffer {
+			defer func() {
+				templ_7745c5c3_BufErr := templruntime.ReleaseBuffer(templ_7745c5c3_Buffer)
+				if templ_7745c5c3_Err == nil {
+					templ_7745c5c3_Err = templ_7745c5c3_BufErr
+				}
+			}()
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 4, "</code></pre><p>TIK processors extract TIKs from the code and turn them into ICU messages for translation.</p><nav><a class=\"button\" href=\"cheatsheet/\">Cheatsheet</a> <a href=\"")
-		if templ_7745c5c3_Err != nil {
-			return templ_7745c5c3_Err
-		}
-		var templ_7745c5c3_Var5 string
-		templ_7745c5c3_Var5, templ_7745c5c3_Err = templruntime.NewAttributeExpression("https://github.com/romshark/tik/blob/" + specVersion + "/SPECIFICATION.md").ResolveURL(ctx)
-		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `landing.templ`, Line: 132, Col: 90}
-		}
-		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var5)
-		if templ_7745c5c3_Err != nil {
-			return templ_7745c5c3_Err
-		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 5, "\">Specification ")
-		if templ_7745c5c3_Err != nil {
-			return templ_7745c5c3_Err
-		}
-		var templ_7745c5c3_Var6 string
-		templ_7745c5c3_Var6, templ_7745c5c3_Err = templ.JoinStringErrs(specVersion)
-		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `landing.templ`, Line: 132, Col: 120}
-		}
-		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var6))
+		ctx = templ.InitializeContext(ctx)
+		ctx = templ.ClearChildren(ctx)
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 5, "<section class=\"carousel\" aria-roledescription=\"carousel\" aria-label=\"TIK examples\" data-playing><div class=\"track\" tabindex=\"0\" role=\"group\" aria-label=\"Slides\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 6, "</a> <a class=\"github\" href=\"https://github.com/romshark/tik\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656\"></path></svg> GitHub</a></nav></main></body></html>")
+		for _, s := range scenarios {
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 6, "<div class=\"slide\" role=\"group\" aria-roledescription=\"slide\" aria-label=\"")
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			var templ_7745c5c3_Var5 string
+			templ_7745c5c3_Var5, templ_7745c5c3_Err = templruntime.NewAttributeExpression(s.Name).Resolve(ctx)
+			if templ_7745c5c3_Err != nil {
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `landing.templ`, Line: 351, Col: 84}
+			}
+			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var5)
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 7, "\"><h2>")
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			var templ_7745c5c3_Var6 string
+			templ_7745c5c3_Var6, templ_7745c5c3_Err = templ.JoinStringErrs(s.Name)
+			if templ_7745c5c3_Err != nil {
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `landing.templ`, Line: 352, Col: 17}
+			}
+			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var6))
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 8, "</h2><p>")
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			var templ_7745c5c3_Var7 string
+			templ_7745c5c3_Var7, templ_7745c5c3_Err = templ.JoinStringErrs(s.Description)
+			if templ_7745c5c3_Err != nil {
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `landing.templ`, Line: 353, Col: 23}
+			}
+			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var7))
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 9, "</p><pre><code>")
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			var templ_7745c5c3_Var8 string
+			templ_7745c5c3_Var8, templ_7745c5c3_Err = templ.JoinStringErrs("reader.String(")
+			if templ_7745c5c3_Err != nil {
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `landing.templ`, Line: 354, Col: 34}
+			}
+			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var8))
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 10, "<span class=\"args\">")
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			var templ_7745c5c3_Var9 string
+			templ_7745c5c3_Var9, templ_7745c5c3_Err = templ.JoinStringErrs("`")
+			if templ_7745c5c3_Err != nil {
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `landing.templ`, Line: 354, Col: 60}
+			}
+			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var9))
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 11, "<strong>")
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			var templ_7745c5c3_Var10 string
+			templ_7745c5c3_Var10, templ_7745c5c3_Err = templ.JoinStringErrs(s.TIK)
+			if templ_7745c5c3_Err != nil {
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `landing.templ`, Line: 354, Col: 77}
+			}
+			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var10))
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 12, "</strong>")
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			var templ_7745c5c3_Var11 string
+			templ_7745c5c3_Var11, templ_7745c5c3_Err = templ.JoinStringErrs(s.callEnd())
+			if templ_7745c5c3_Err != nil {
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `landing.templ`, Line: 354, Col: 101}
+			}
+			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var11))
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 13, "</span>")
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			var templ_7745c5c3_Var12 string
+			templ_7745c5c3_Var12, templ_7745c5c3_Err = templ.JoinStringErrs(")")
+			if templ_7745c5c3_Err != nil {
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `landing.templ`, Line: 354, Col: 115}
+			}
+			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var12))
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 14, "</code></pre><ul class=\"translations\" tabindex=\"0\" aria-label=\"Translations\">")
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			for _, t := range s.Translations {
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 15, "<li><code>")
+				if templ_7745c5c3_Err != nil {
+					return templ_7745c5c3_Err
+				}
+				var templ_7745c5c3_Var13 string
+				templ_7745c5c3_Var13, templ_7745c5c3_Err = templ.JoinStringErrs(t.Locale)
+				if templ_7745c5c3_Err != nil {
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `landing.templ`, Line: 358, Col: 24}
+				}
+				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var13))
+				if templ_7745c5c3_Err != nil {
+					return templ_7745c5c3_Err
+				}
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 16, "</code> <span class=\"language\">")
+				if templ_7745c5c3_Err != nil {
+					return templ_7745c5c3_Err
+				}
+				var templ_7745c5c3_Var14 string
+				templ_7745c5c3_Var14, templ_7745c5c3_Err = templ.JoinStringErrs(languageNames[t.Locale])
+				if templ_7745c5c3_Err != nil {
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `landing.templ`, Line: 359, Col: 56}
+				}
+				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var14))
+				if templ_7745c5c3_Err != nil {
+					return templ_7745c5c3_Err
+				}
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 17, "</span><div class=\"text\" lang=\"")
+				if templ_7745c5c3_Err != nil {
+					return templ_7745c5c3_Err
+				}
+				var templ_7745c5c3_Var15 string
+				templ_7745c5c3_Var15, templ_7745c5c3_Err = templruntime.NewAttributeExpression(t.Locale).Resolve(ctx)
+				if templ_7745c5c3_Err != nil {
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `landing.templ`, Line: 362, Col: 24}
+				}
+				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var15)
+				if templ_7745c5c3_Err != nil {
+					return templ_7745c5c3_Err
+				}
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 18, "\"")
+				if templ_7745c5c3_Err != nil {
+					return templ_7745c5c3_Err
+				}
+				if rtlLocales[t.Locale] {
+					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 19, " dir=\"rtl\"")
+					if templ_7745c5c3_Err != nil {
+						return templ_7745c5c3_Err
+					}
+				}
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 20, ">")
+				if templ_7745c5c3_Err != nil {
+					return templ_7745c5c3_Err
+				}
+				var templ_7745c5c3_Var16 string
+				templ_7745c5c3_Var16, templ_7745c5c3_Err = templ.JoinStringErrs(t.Text)
+				if templ_7745c5c3_Err != nil {
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `landing.templ`, Line: 367, Col: 17}
+				}
+				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var16))
+				if templ_7745c5c3_Err != nil {
+					return templ_7745c5c3_Err
+				}
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 21, " ")
+				if templ_7745c5c3_Err != nil {
+					return templ_7745c5c3_Err
+				}
+				for _, f := range t.Forms {
+					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 22, "<div>")
+					if templ_7745c5c3_Err != nil {
+						return templ_7745c5c3_Err
+					}
+					var templ_7745c5c3_Var17 string
+					templ_7745c5c3_Var17, templ_7745c5c3_Err = templ.JoinStringErrs(f.Text)
+					if templ_7745c5c3_Err != nil {
+						return templ.Error{Err: templ_7745c5c3_Err, FileName: `landing.templ`, Line: 369, Col: 23}
+					}
+					_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var17))
+					if templ_7745c5c3_Err != nil {
+						return templ_7745c5c3_Err
+					}
+					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 23, " <span class=\"case\" lang=\"en\">")
+					if templ_7745c5c3_Err != nil {
+						return templ_7745c5c3_Err
+					}
+					var templ_7745c5c3_Var18 string
+					templ_7745c5c3_Var18, templ_7745c5c3_Err = templ.JoinStringErrs(f.Case)
+					if templ_7745c5c3_Err != nil {
+						return templ.Error{Err: templ_7745c5c3_Err, FileName: `landing.templ`, Line: 369, Col: 63}
+					}
+					_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var18))
+					if templ_7745c5c3_Err != nil {
+						return templ_7745c5c3_Err
+					}
+					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 24, "</span></div>")
+					if templ_7745c5c3_Err != nil {
+						return templ_7745c5c3_Err
+					}
+				}
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 25, "</div></li>")
+				if templ_7745c5c3_Err != nil {
+					return templ_7745c5c3_Err
+				}
+			}
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 26, "</ul></div>")
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+		}
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 27, "</div><div class=\"controls\"><button class=\"icon previous\" type=\"button\" aria-label=\"Previous slide\"><svg viewBox=\"0 0 12 12\" aria-hidden=\"true\"><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" d=\"M8.5 1l-5 5 5 5\"></path></svg></button> ")
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		for i, s := range scenarios {
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 28, "<button class=\"dot\" type=\"button\" aria-label=\"")
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			var templ_7745c5c3_Var19 string
+			templ_7745c5c3_Var19, templ_7745c5c3_Err = templruntime.NewAttributeExpression(s.Name).Resolve(ctx)
+			if templ_7745c5c3_Err != nil {
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `landing.templ`, Line: 388, Col: 24}
+			}
+			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var19)
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 29, "\"")
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			if i == 0 {
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 30, " aria-current=\"true\"")
+				if templ_7745c5c3_Err != nil {
+					return templ_7745c5c3_Err
+				}
+			}
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 31, "></button> ")
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+		}
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 32, "<button class=\"icon next\" type=\"button\" aria-label=\"Next slide\"><svg viewBox=\"0 0 12 12\" aria-hidden=\"true\"><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" d=\"M3.5 1l5 5-5 5\"></path></svg></button> <button class=\"icon toggle\" type=\"button\" aria-label=\"Pause\"><svg viewBox=\"0 0 12 12\" aria-hidden=\"true\"><path class=\"pause\" fill=\"currentColor\" d=\"M2 1h3v10H2zM7 1h3v10H7z\"></path> <path class=\"play\" fill=\"currentColor\" d=\"M2 1l9 5-9 5z\"></path></svg></button></div></section><script>\n\t\tconst carousel = document.querySelector(\".carousel\");\n\t\tconst track = carousel.querySelector(\".track\");\n\t\tconst toggle = carousel.querySelector(\".toggle\");\n\t\tconst dots = [...carousel.querySelectorAll(\".dot\")];\n\t\tconst lists = [...carousel.querySelectorAll(\".translations\")];\n\n\t\t// A copy of the last slide in front of the first one and a copy of the\n\t\t// first slide behind the last one let the carousel wrap around in both\n\t\t// directions without rewinding through all others.\n\t\tconst before = track.lastElementChild.cloneNode(true);\n\t\tconst after = track.firstElementChild.cloneNode(true);\n\t\tbefore.inert = after.inert = true;\n\t\ttrack.prepend(before);\n\t\ttrack.append(after);\n\n\t\t// Positions count the copies: 0 is the copy of the last slide, 1 the first slide.\n\t\tconst offset = (position) => track.children[position].offsetLeft;\n\t\tconst nearest = () => Math.round(track.scrollLeft / offset(1));\n\t\t// Returns the position of the slide that's shown at the given position.\n\t\tconst original = (position) => ((position + dots.length - 1) % dots.length) + 1;\n\n\t\t// The position the track is on its way to, if any.\n\t\tlet target = null;\n\t\tconst jump = (position) => {\n\t\t\ttarget = null;\n\t\t\ttrack.scrollTo({ left: offset(position), behavior: \"instant\" });\n\t\t};\n\t\tconst show = (position) => {\n\t\t\ttarget = position;\n\t\t\ttrack.scrollTo({ left: offset(position) });\n\t\t};\n\t\t// Starts from the target so that quick clicks add up.\n\t\tconst step = (by) => {\n\t\t\tlet from = target ?? nearest();\n\t\t\tif (from !== original(from)) {\n\t\t\t\tfrom = original(from);\n\t\t\t\tjump(from);\n\t\t\t}\n\t\t\tshow(from + by);\n\t\t};\n\n\t\tconst setPlaying = (playing) => {\n\t\t\tcarousel.toggleAttribute(\"data-playing\", playing);\n\t\t\ttoggle.setAttribute(\"aria-label\", playing ? \"Pause\" : \"Play\");\n\t\t};\n\n\t\tconst update = () => {\n\t\t\tconst position = nearest();\n\t\t\tif (Math.abs(track.scrollLeft - offset(position)) < 2) {\n\t\t\t\tif (position !== original(position)) {\n\t\t\t\t\tjump(original(position));\n\t\t\t\t} else if (position === target) {\n\t\t\t\t\ttarget = null;\n\t\t\t\t}\n\t\t\t}\n\t\t\tconst current = original(position) - 1;\n\t\t\tdots.forEach((dot, i) => {\n\t\t\t\tif (i === current) {\n\t\t\t\t\tdot.setAttribute(\"aria-current\", \"true\");\n\t\t\t\t} else {\n\t\t\t\t\tdot.removeAttribute(\"aria-current\");\n\t\t\t\t}\n\t\t\t\t// Keep the lists of the other slides out of the tab order.\n\t\t\t\tlists[i].tabIndex = i === current ? 0 : -1;\n\t\t\t});\n\t\t};\n\t\tjump(1);\n\t\tupdate();\n\t\ttrack.addEventListener(\"scroll\", update);\n\t\t// The user can interrupt a slide change by scrolling.\n\t\tfor (const type of [\"wheel\", \"touchstart\", \"keydown\"]) {\n\t\t\ttrack.addEventListener(type, () => { target = null; }, { passive: true });\n\t\t}\n\t\t// Don't take a list away while it's being read.\n\t\tlists.forEach((list) => list.addEventListener(\"scroll\", () => setPlaying(false)));\n\n\t\tdots.forEach((dot, i) => {\n\t\t\tdot.addEventListener(\"click\", () => {\n\t\t\t\tsetPlaying(false);\n\t\t\t\tshow(i + 1);\n\t\t\t});\n\t\t\tdot.addEventListener(\"animationiteration\", () => show(i + 2));\n\t\t});\n\t\tcarousel.querySelector(\".previous\").addEventListener(\"click\", () => {\n\t\t\tsetPlaying(false);\n\t\t\tstep(-1);\n\t\t});\n\t\tcarousel.querySelector(\".next\").addEventListener(\"click\", () => {\n\t\t\tsetPlaying(false);\n\t\t\tstep(1);\n\t\t});\n\t\ttoggle.addEventListener(\"click\", () => setPlaying(!carousel.hasAttribute(\"data-playing\")));\n\t</script>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}

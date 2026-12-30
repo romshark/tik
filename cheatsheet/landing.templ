@@ -1,13 +1,5 @@
 package main
 
-// The example call is split into Go strings because templ collapses
-// whitespace in text, even inside <pre>.
-const (
-	exampleCallStart = "reader.String(\n\t`"
-	exampleTIK       = "You have {# unread messages}."
-	exampleCallEnd   = "`,\n\tunreadCount,\n)"
-)
-
 templ landingPage(specVersion string) {
 	<!DOCTYPE html>
 	<html lang="en">
@@ -43,17 +35,206 @@ templ landingPage(specVersion string) {
 				color: var(--muted);
 			}
 
+			.carousel {
+				margin: 1.5rem 0;
+			}
+
+			/* The slides share the rows of the track, so the name, description,
+			   code and translations stay in place when the slide changes. */
+			.track {
+				position: relative;
+				display: grid;
+				grid-template-rows: repeat(4, auto);
+				grid-auto-columns: 100%;
+				column-gap: 1rem;
+				overflow-x: auto;
+				overscroll-behavior-x: contain;
+				scroll-snap-type: x mandatory;
+			}
+
+			.slide {
+				display: grid;
+				grid-row: 1 / -1;
+				grid-template-rows: subgrid;
+				grid-template-columns: minmax(0, 1fr);
+				grid-auto-flow: column;
+				scroll-snap-align: start;
+				scroll-snap-stop: always;
+			}
+
+			.slide h2 {
+				margin: 0;
+				font-size: 1.1rem;
+			}
+
+			.slide p {
+				margin: 0;
+				color: var(--muted);
+			}
+
 			pre {
+				margin: .8rem 0 0;
 				padding: .8rem 1rem;
 				border-radius: .5rem;
-				overflow-x: auto;
-				tab-size: 4;
+				white-space: pre-wrap;
+				overflow-wrap: anywhere;
 				background-color: var(--code-background);
 				color: var(--muted);
 			}
 
 			pre strong {
 				color: var(--foreground);
+			}
+
+			/* Padding instead of tabs also indents the wrapped lines. */
+			.args {
+				display: block;
+				padding-left: 4ch;
+			}
+
+			/* Shows four and a half lines. The cut off line and the fade hint
+			   at more, the bottom padding lets the last line scroll clear of it. */
+			.translations {
+				height: 4.5lh;
+				margin: .8rem 0 0;
+				padding: 0 1rem 1.5lh;
+				box-sizing: border-box;
+				overflow-y: auto;
+				scroll-snap-type: y mandatory;
+				scrollbar-width: thin;
+				list-style: none;
+				mask-image: linear-gradient(to top, transparent, black 1.5lh);
+			}
+
+			.translations li {
+				display: flex;
+				align-items: baseline;
+				gap: 1rem;
+				scroll-snap-align: start;
+			}
+
+			.translations code,
+			.language,
+			.case {
+				color: var(--muted);
+			}
+
+			/* The fixed widths align the texts. */
+			.translations code {
+				flex: 0 0 7ch;
+			}
+
+			.language {
+				flex: 0 0 5.5rem;
+			}
+
+			.case {
+				margin-inline-start: .5rem;
+				font-size: .85em;
+				font-style: italic;
+				white-space: nowrap;
+			}
+
+			.controls {
+				display: flex;
+				justify-content: center;
+				align-items: center;
+				margin-top: .5rem;
+			}
+
+			.controls button {
+				box-sizing: border-box;
+				height: 1.5rem;
+				padding: .5rem;
+				border: 0;
+				border-radius: 1rem;
+				background-color: transparent;
+				color: var(--muted);
+				cursor: pointer;
+			}
+
+			/* The padding enlarges the click area around the visible dot. */
+			.controls .dot {
+				width: 1.5rem;
+				background: color-mix(in srgb, var(--muted) 60%, transparent) linear-gradient(var(--primary), var(--primary)) 0 0 / 0 100% no-repeat;
+				background-origin: content-box;
+				background-clip: content-box;
+			}
+
+			.controls .dot[aria-current] {
+				width: 3rem;
+				background-size: 100% 100%;
+			}
+
+			.controls .icon {
+				width: 1.5rem;
+				padding: .35rem;
+			}
+
+			.icon svg {
+				display: block;
+				width: 100%;
+				height: 100%;
+			}
+
+			.controls .toggle {
+				display: none;
+			}
+
+			.carousel[data-playing] .play,
+			.carousel:not([data-playing]) .pause {
+				display: none;
+			}
+
+			@media (scripting: enabled) {
+				.track {
+					scrollbar-width: none;
+				}
+			}
+
+			@media (scripting: none) {
+				.controls {
+					display: none;
+				}
+			}
+
+			/* The current dot fills up while its slide is shown. The script moves
+			   on to the next slide every time the dot is full. The animation
+			   repeats to try again if the user interrupts the slide change. */
+			@media (prefers-reduced-motion: no-preference) {
+				.track {
+					scroll-behavior: smooth;
+				}
+
+				.controls .toggle {
+					display: block;
+				}
+
+				.controls .dot {
+					transition: width .3s;
+				}
+
+				.carousel[data-playing] .dot[aria-current] {
+					animation: fill 10s linear infinite;
+				}
+
+				.track:focus-visible ~ .controls .dot,
+				.track:has(:focus-visible) ~ .controls .dot {
+					animation-play-state: paused;
+				}
+			}
+
+			/* Touch screens keep :hover after a tap. */
+			@media (hover: hover) {
+				.track:hover ~ .controls .dot {
+					animation-play-state: paused;
+				}
+			}
+
+			@keyframes fill {
+				from {
+					background-size: 0 100%;
+				}
 			}
 
 			nav {
@@ -99,7 +280,30 @@ templ landingPage(specVersion string) {
 			@media (max-width: 30rem) {
 				pre {
 					padding: .8rem .6rem;
-					tab-size: 2;
+				}
+
+				.args {
+					padding-left: 2ch;
+				}
+
+				.translations {
+					height: 6.5lh;
+					padding-inline: .6rem;
+				}
+
+				.translations li {
+					flex-wrap: wrap;
+					gap: 0 .6rem;
+					padding-bottom: .5rem;
+				}
+
+				.translations code,
+				.language {
+					flex-basis: auto;
+				}
+
+				.translations .text {
+					flex-basis: 100%;
 				}
 
 				nav {
@@ -121,12 +325,10 @@ templ landingPage(specVersion string) {
 				<p class="subtitle">Textual Internationalization Key</p>
 				<p>
 					A TIK is a translation key you write directly in your source code,
-					as the message text itself:
-				</p>
-				<pre><code>{ exampleCallStart }<strong>{ exampleTIK }</strong>{ exampleCallEnd }</code></pre>
-				<p>
+					as the message text itself.
 					TIK processors extract TIKs from the code and turn them into ICU messages for translation.
 				</p>
+				@carousel(scenarios)
 				<nav>
 					<a class="button" href="cheatsheet/">Cheatsheet</a>
 					<a href={ "https://github.com/romshark/tik/blob/" + specVersion + "/SPECIFICATION.md" }>Specification { specVersion }</a>
@@ -140,4 +342,160 @@ templ landingPage(specVersion string) {
 			</main>
 		</body>
 	</html>
+}
+
+templ carousel(scenarios []Scenario) {
+	<section class="carousel" aria-roledescription="carousel" aria-label="TIK examples" data-playing>
+		<div class="track" tabindex="0" role="group" aria-label="Slides">
+			for _, s := range scenarios {
+				<div class="slide" role="group" aria-roledescription="slide" aria-label={ s.Name }>
+					<h2>{ s.Name }</h2>
+					<p>{ s.Description }</p>
+					<pre><code>{ "reader.String(" }<span class="args">{ "`" }<strong>{ s.TIK }</strong>{ s.callEnd() }</span>{ ")" }</code></pre>
+					<ul class="translations" tabindex="0" aria-label="Translations">
+						for _, t := range s.Translations {
+							<li>
+								<code>{ t.Locale }</code>
+								<span class="language">{ languageNames[t.Locale] }</span>
+								<div
+									class="text"
+									lang={ t.Locale }
+									if rtlLocales[t.Locale] {
+										dir="rtl"
+									}
+								>
+									{ t.Text }
+									for _, f := range t.Forms {
+										<div>{ f.Text } <span class="case" lang="en">{ f.Case }</span></div>
+									}
+								</div>
+							</li>
+						}
+					</ul>
+				</div>
+			}
+		</div>
+		<div class="controls">
+			<button class="icon previous" type="button" aria-label="Previous slide">
+				<svg viewBox="0 0 12 12" aria-hidden="true">
+					<path fill="none" stroke="currentColor" stroke-width="2" d="M8.5 1l-5 5 5 5"></path>
+				</svg>
+			</button>
+			for i, s := range scenarios {
+				<button
+					class="dot"
+					type="button"
+					aria-label={ s.Name }
+					if i == 0 {
+						aria-current="true"
+					}
+				></button>
+			}
+			<button class="icon next" type="button" aria-label="Next slide">
+				<svg viewBox="0 0 12 12" aria-hidden="true">
+					<path fill="none" stroke="currentColor" stroke-width="2" d="M3.5 1l5 5-5 5"></path>
+				</svg>
+			</button>
+			<button class="icon toggle" type="button" aria-label="Pause">
+				<svg viewBox="0 0 12 12" aria-hidden="true">
+					<path class="pause" fill="currentColor" d="M2 1h3v10H2zM7 1h3v10H7z"></path>
+					<path class="play" fill="currentColor" d="M2 1l9 5-9 5z"></path>
+				</svg>
+			</button>
+		</div>
+	</section>
+	<script>
+		const carousel = document.querySelector(".carousel");
+		const track = carousel.querySelector(".track");
+		const toggle = carousel.querySelector(".toggle");
+		const dots = [...carousel.querySelectorAll(".dot")];
+		const lists = [...carousel.querySelectorAll(".translations")];
+
+		// A copy of the last slide in front of the first one and a copy of the
+		// first slide behind the last one let the carousel wrap around in both
+		// directions without rewinding through all others.
+		const before = track.lastElementChild.cloneNode(true);
+		const after = track.firstElementChild.cloneNode(true);
+		before.inert = after.inert = true;
+		track.prepend(before);
+		track.append(after);
+
+		// Positions count the copies: 0 is the copy of the last slide, 1 the first slide.
+		const offset = (position) => track.children[position].offsetLeft;
+		const nearest = () => Math.round(track.scrollLeft / offset(1));
+		// Returns the position of the slide that's shown at the given position.
+		const original = (position) => ((position + dots.length - 1) % dots.length) + 1;
+
+		// The position the track is on its way to, if any.
+		let target = null;
+		const jump = (position) => {
+			target = null;
+			track.scrollTo({ left: offset(position), behavior: "instant" });
+		};
+		const show = (position) => {
+			target = position;
+			track.scrollTo({ left: offset(position) });
+		};
+		// Starts from the target so that quick clicks add up.
+		const step = (by) => {
+			let from = target ?? nearest();
+			if (from !== original(from)) {
+				from = original(from);
+				jump(from);
+			}
+			show(from + by);
+		};
+
+		const setPlaying = (playing) => {
+			carousel.toggleAttribute("data-playing", playing);
+			toggle.setAttribute("aria-label", playing ? "Pause" : "Play");
+		};
+
+		const update = () => {
+			const position = nearest();
+			if (Math.abs(track.scrollLeft - offset(position)) < 2) {
+				if (position !== original(position)) {
+					jump(original(position));
+				} else if (position === target) {
+					target = null;
+				}
+			}
+			const current = original(position) - 1;
+			dots.forEach((dot, i) => {
+				if (i === current) {
+					dot.setAttribute("aria-current", "true");
+				} else {
+					dot.removeAttribute("aria-current");
+				}
+				// Keep the lists of the other slides out of the tab order.
+				lists[i].tabIndex = i === current ? 0 : -1;
+			});
+		};
+		jump(1);
+		update();
+		track.addEventListener("scroll", update);
+		// The user can interrupt a slide change by scrolling.
+		for (const type of ["wheel", "touchstart", "keydown"]) {
+			track.addEventListener(type, () => { target = null; }, { passive: true });
+		}
+		// Don't take a list away while it's being read.
+		lists.forEach((list) => list.addEventListener("scroll", () => setPlaying(false)));
+
+		dots.forEach((dot, i) => {
+			dot.addEventListener("click", () => {
+				setPlaying(false);
+				show(i + 1);
+			});
+			dot.addEventListener("animationiteration", () => show(i + 2));
+		});
+		carousel.querySelector(".previous").addEventListener("click", () => {
+			setPlaying(false);
+			step(-1);
+		});
+		carousel.querySelector(".next").addEventListener("click", () => {
+			setPlaying(false);
+			step(1);
+		});
+		toggle.addEventListener("click", () => setPlaying(!carousel.hasAttribute("data-playing")));
+	</script>
 }

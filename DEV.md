@@ -20,6 +20,7 @@ golangci-lint run
 ## Site
 
 - `cheatsheet/landing.templ`: the landing page. Its spec link uses the latest `v*` tag.
+- `cheatsheet/scenarios.go`: the example TIKs and translations in the landing page carousel.
 - `cheatsheet/main.go`: cheatsheet entries. Markup and styles are in `cheatsheet/template.templ`.
 - `site/theme.css`: color tokens for both pages. `site/theme.js` sets `data-theme` from the system color scheme.
 
