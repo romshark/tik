@@ -31,7 +31,7 @@ const (
 	// Pluralization.
 	TokenTypeCardinalPluralStart // `{#`
 	TokenTypeCardinalPluralEnd   // `}`
-	TokenTypeOrdinalPlural       // {ordinal}
+	TokenTypeOrdinal             // {ordinal}
 
 	// DATE
 
@@ -83,8 +83,8 @@ func (t TokenType) String() string {
 		return `pluralization`
 	case TokenTypeCardinalPluralEnd:
 		return `pluralization block end`
-	case TokenTypeOrdinalPlural:
-		return `ordinal plural`
+	case TokenTypeOrdinal:
+		return `ordinal`
 	case TokenTypeTimeShort:
 		return `time short`
 	case TokenTypeTimeMedium:
@@ -379,7 +379,7 @@ func match(s string) (tokenType TokenType, length int) {
 	case "number":
 		return TokenTypeNumber, len("number")
 	case "ordinal":
-		return TokenTypeOrdinalPlural, len("ordinal")
+		return TokenTypeOrdinal, len("ordinal")
 	case "time-full":
 		return TokenTypeTimeFull, len("time-full")
 	case "time-long":

@@ -138,7 +138,7 @@ func (i *ICUTranslator) TIK2ICUBuf(
 			i.write(style)
 			i.write("}")
 
-		case TokenTypeOrdinalPlural:
+		case TokenTypeOrdinal:
 			pos := positionalIndex
 			positionalIndex++
 

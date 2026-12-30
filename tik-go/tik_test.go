@@ -128,7 +128,7 @@ func TestParse(t *testing.T) {
 	// Pluralization.
 	f(t, "You're {ordinal} out of {# contenders}",
 		Token{"You're ", tik.TokenTypeLiteral},
-		Token{"{ordinal}", tik.TokenTypeOrdinalPlural},
+		Token{"{ordinal}", tik.TokenTypeOrdinal},
 		Token{" out of ", tik.TokenTypeLiteral},
 		Token{"{#", tik.TokenTypeCardinalPluralStart},
 		Token{" contenders", tik.TokenTypeLiteral},
@@ -415,7 +415,7 @@ func TestTokenType_String(t *testing.T) {
 	f(t, `number`, tik.TokenTypeNumber)
 	f(t, `pluralization`, tik.TokenTypeCardinalPluralStart)
 	f(t, `pluralization block end`, tik.TokenTypeCardinalPluralEnd)
-	f(t, `ordinal plural`, tik.TokenTypeOrdinalPlural)
+	f(t, `ordinal`, tik.TokenTypeOrdinal)
 	f(t, `date full`, tik.TokenTypeDateFull)
 	f(t, `date long`, tik.TokenTypeDateLong)
 	f(t, `date medium`, tik.TokenTypeDateMedium)
