@@ -96,7 +96,7 @@ func (i *ICUTranslator) TIK2ICUBuf(
 			positionalIndex++
 			i.write("{")
 			i.writePositionalPlaceholder(pos, "")
-			i.write(", number, ::currency/auto}")
+			i.write(", number, currency}")
 
 		case TokenTypeTimeFull,
 			TokenTypeTimeLong,

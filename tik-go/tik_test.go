@@ -453,7 +453,7 @@ func TestICUTranslator(t *testing.T) {
 		"it''s {var0, number} degrees",
 		`it's {number} degrees`)
 	f(t,
-		"your account balance: {var0, number, ::currency/auto}",
+		"your account balance: {var0, number, currency}",
 		`your account balance: {currency}`)
 	f(t,
 		`today is {var0, date, full}`,

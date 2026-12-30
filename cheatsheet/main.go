@@ -292,7 +292,7 @@ func main() {
 			Header:      `{currency}`,
 			Description: `Represents an amount of money.`,
 			ExampleTIK:  `The price is {currency}`,
-			ICU:         `The price is {var0, number, ::currency/auto}`,
+			ICU:         `The price is {var0, number, currency}`,
 			Examples: []Example{
 				{
 					Data: `var0={currency="USD" amount=12.99}`,

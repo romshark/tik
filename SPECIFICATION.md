@@ -333,7 +333,9 @@ The translated ICU message for locale `uk` would be:
 | `{time-long}`   | `{var0, time, long}`                   |
 | `{time-medium}` | `{var0, time, medium}`                 |
 | `{time-short}`  | `{var0, time, short}`                  |
-| `{currency}`    | `{var0, number, ::currency/auto}`      |
+| `{currency}`    | `{var0, number, currency}`             |
+
+The argument of `{currency}` carries both the amount and its currency. The ICU message doesn't name the currency.
 
 The `...` stands for any content, meaning that the following TIK:
 
