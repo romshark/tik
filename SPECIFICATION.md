@@ -1,6 +1,6 @@
 **Author:** Roman Scharkov <roman.scharkov@gmail.com>;
-**Version:** 0.9.0;
-**Last updated:** 2026-04-05;
+**Version:** 0.10.0;
+**Last updated:** 2026-12-30;
 
 # TIK Specification
 
