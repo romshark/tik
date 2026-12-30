@@ -144,20 +144,10 @@ var (
 		"directive starts a cardinal pluralization")
 )
 
-// Config defines the TIK environment configuration.
-type Config struct {
-	OrdinalPluralOtherSuffix string
-}
-
-var DefaultConfig = Config{
-	OrdinalPluralOtherSuffix: "th",
-}
-
 type Tokenizer struct{}
 
 // Tokenize appends all tokens from input to buffer and returns the buffer.
-// If c == nil the default configuration applies.
-func (t *Tokenizer) Tokenize(buffer Tokens, s string, c Config) (Tokens, ParseError) {
+func (t *Tokenizer) Tokenize(buffer Tokens, s string) (Tokens, ParseError) {
 	inPluralDirective := false
 	offset := 0
 
@@ -449,15 +439,11 @@ func (t TIK) Placeholders() iter.Seq2[int, Token] {
 type Parser struct {
 	t      Tokenizer
 	tokBuf Tokens
-	conf   Config
 }
 
 // NewParser creates a new TIK parser instance.
-func NewParser(conf Config) *Parser {
-	return &Parser{
-		tokBuf: make(Tokens, 0, 16),
-		conf:   conf,
-	}
+func NewParser() *Parser {
+	return &Parser{tokBuf: make(Tokens, 0, 16)}
 }
 
 type ParseError struct {
@@ -478,7 +464,7 @@ func (e ParseError) Unwrap() error { return e.Err }
 func (p *Parser) ParseFn(input string, fn func(tik TIK)) ParseError {
 	p.tokBuf = p.tokBuf[:0] // Reset buffer.
 	var err ParseError
-	p.tokBuf, err = p.t.Tokenize(p.tokBuf, input, p.conf)
+	p.tokBuf, err = p.t.Tokenize(p.tokBuf, input)
 	if err.Err != nil {
 		return err
 	}

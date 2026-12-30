@@ -32,7 +32,7 @@ func ToTestTokens(input string, toks tik.Tokens) []Token {
 func TestParse(t *testing.T) {
 	t.Parallel()
 
-	parser := tik.NewParser(tik.DefaultConfig)
+	parser := tik.NewParser()
 	f := func(t *testing.T, input string, expect ...Token) {
 		t.Helper()
 		got, err := parser.Parse(input)
@@ -243,7 +243,7 @@ func TestParse(t *testing.T) {
 func TestParseErr(t *testing.T) {
 	t.Parallel()
 
-	parser := tik.NewParser(tik.DefaultConfig)
+	parser := tik.NewParser()
 
 	f := func(t *testing.T, expectErr error, expectAtSuffix string, input string) {
 		t.Helper()
@@ -315,7 +315,7 @@ func TestParseErr(t *testing.T) {
 func TestTokenizeErrMsg(t *testing.T) {
 	t.Parallel()
 
-	parser := tik.NewParser(tik.DefaultConfig)
+	parser := tik.NewParser()
 
 	f := func(t *testing.T, input string, expectErrMsg string) {
 		t.Helper()
@@ -333,7 +333,7 @@ func TestTokenizeErrMsg(t *testing.T) {
 func TestTIKPlaceholdersIter(t *testing.T) {
 	t.Parallel()
 
-	p := tik.NewParser(tik.DefaultConfig)
+	p := tik.NewParser()
 
 	tk, err := p.Parse(`[context]
 		{date-full}
@@ -423,8 +423,8 @@ func TestTokenType_String(t *testing.T) {
 func TestICUTranslator(t *testing.T) {
 	t.Parallel()
 
-	translator := tik.NewICUTranslator(tik.DefaultConfig)
-	p := tik.NewParser(tik.DefaultConfig)
+	translator := tik.NewICUTranslator()
+	p := tik.NewParser()
 
 	f := func(t *testing.T, expect, tikInput string) {
 		t.Helper()
@@ -473,7 +473,7 @@ func TestICUTranslator(t *testing.T) {
 		`current time is {var0, time, short}`,
 		"current time is {time-short}")
 	f(t,
-		"You''re {var0, selectordinal, other {#th}}",
+		"You''re {var0, ordinal}",
 		`You're {ordinal}`)
 	f(t,
 		"hello {var0} and {var1}",
@@ -552,7 +552,7 @@ func FuzzTokenize(f *testing.F) {
 	`)
 
 	f.Fuzz(func(t *testing.T, input string) {
-		parser := tik.NewParser(tik.DefaultConfig)
+		parser := tik.NewParser()
 		tk, err := parser.Parse(input)
 		// If an error occurs, ensure it's one of the expected error types.
 		if err != nil {
@@ -566,7 +566,7 @@ func FuzzTokenize(f *testing.F) {
 }
 
 func BenchmarkParseFnPlaceholdersOnly(b *testing.B) {
-	parser := tik.NewParser(tik.DefaultConfig)
+	parser := tik.NewParser()
 	for b.Loop() {
 		err := parser.ParseFn(`{date-full}{date-long}{date-medium}{date-short}`+
 			`{time-short}{time-medium}{time-long}{time-full}`+
@@ -579,7 +579,7 @@ func BenchmarkParseFnPlaceholdersOnly(b *testing.B) {
 }
 
 func BenchmarkParseFnFewPlaceholders(b *testing.B) {
-	parser := tik.NewParser(tik.DefaultConfig)
+	parser := tik.NewParser()
 
 	loremIpsum, err := os.ReadFile("testdata/lorem_ipsum_fewplaceholders.txt")
 	requireNoErr(b, err)
@@ -594,7 +594,7 @@ func BenchmarkParseFnFewPlaceholders(b *testing.B) {
 }
 
 func BenchmarkParseFnNoPlaceholders(b *testing.B) {
-	parser := tik.NewParser(tik.DefaultConfig)
+	parser := tik.NewParser()
 
 	loremIpsum, err := os.ReadFile("testdata/lorem_ipsum.txt")
 	requireNoErr(b, err)
@@ -609,7 +609,7 @@ func BenchmarkParseFnNoPlaceholders(b *testing.B) {
 }
 
 func BenchmarkParseFnNoPlaceholdersShort(b *testing.B) {
-	parser := tik.NewParser(tik.DefaultConfig)
+	parser := tik.NewParser()
 
 	input := string("Short key")
 
@@ -622,8 +622,8 @@ func BenchmarkParseFnNoPlaceholdersShort(b *testing.B) {
 }
 
 func BenchmarkTIK2ICUBuf(b *testing.B) {
-	parser := tik.NewParser(tik.DefaultConfig)
-	translator := tik.NewICUTranslator(tik.DefaultConfig)
+	parser := tik.NewParser()
+	translator := tik.NewICUTranslator()
 
 	input := string("On {date-long} you had " +
 		"{# messages at {time-long}} in {# main folders}")

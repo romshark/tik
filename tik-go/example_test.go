@@ -9,8 +9,7 @@ import (
 func ExampleParser() {
 	const input = `{name} had {# messages} on {date-medium} at {time-full}`
 
-	conf := tik.DefaultConfig
-	parser := tik.NewParser(conf)
+	parser := tik.NewParser()
 
 	tk, err := parser.Parse(input)
 	if err != nil {
@@ -25,7 +24,7 @@ func ExampleParser() {
 			x.String(input), x.Type.String())
 	}
 
-	icu := tik.NewICUTranslator(conf)
+	icu := tik.NewICUTranslator()
 
 	fmt.Println("")
 	fmt.Println("ICU Message:")
@@ -48,7 +47,7 @@ func ExampleParser() {
 }
 
 func ExampleParser_error() {
-	parser := tik.NewParser(tik.DefaultConfig)
+	parser := tik.NewParser()
 
 	inputs := []string{
 		`{unknown}`,

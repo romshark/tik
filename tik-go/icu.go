@@ -8,13 +8,10 @@ import (
 
 // ICUTranslator is a reusable TIK to ICU message translator.
 type ICUTranslator struct {
-	b    bytes.Buffer
-	conf Config
+	b bytes.Buffer
 }
 
-func NewICUTranslator(conf Config) *ICUTranslator {
-	return &ICUTranslator{conf: conf}
-}
+func NewICUTranslator() *ICUTranslator { return new(ICUTranslator) }
 
 func (i *ICUTranslator) writePositionalPlaceholder(index int, suffix string) {
 	i.b.WriteString("var")
@@ -145,12 +142,11 @@ func (i *ICUTranslator) TIK2ICUBuf(
 			pos := positionalIndex
 			positionalIndex++
 
-			i.write("{") // Start plural block.
+			// ICU writes the ordinal by the rules of the locale, such as
+			// 2nd in English and 2. in German.
+			i.write("{")
 			i.writePositionalPlaceholder(pos, "")
-			i.write(", selectordinal, ")
-			i.write("other {#")
-			i.write(i.conf.OrdinalPluralOtherSuffix)
-			i.write("}}")
+			i.write(", ordinal}")
 
 		case TokenTypeCardinalPluralStart:
 			pos := positionalIndex

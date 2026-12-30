@@ -130,12 +130,12 @@ func main() {
 		{
 			ID:     "ordinal-plural",
 			Header: `{ordinal}`,
-			Description: `Represents a <a
+			Description: `Represents an ordinal number, written by the <a
 					target="_blank"
-					href="https://www.unicode.org/cldr/charts/47/supplemental/language_plural_rules.html">CLDR
-					ordinal plural</a> value.`,
+					href="https://www.unicode.org/reports/tr35/tr35-numbers.html#Rule-Based_Number_Formatting">CLDR
+					rules</a> of the language.`,
 			ExampleTIK: `You are {ordinal} in the queue.`,
-			ICU:        `You are {var0, selectordinal, one{#st} two{#nd} few{#rd} other{#th}} in the queue.`,
+			ICU:        `You are {var0, ordinal} in the queue.`,
 			Examples: []Example{
 				{
 					Data: `var0=1`,

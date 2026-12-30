@@ -172,7 +172,7 @@ Today {name} earned {currency} for completing {# tasks} in section '{text}' at {
 - `{integer}` Integer
 - `{number}` Number
 - `{# ...}` [Cardinal pluralization](#cardinal-pluralization)
-- `{ordinal}` Ordinal pluralization
+- `{ordinal}` Ordinal number
 - `{date-full}` Date placeholder
 - `{date-long}` Date placeholder
 - `{date-medium}` Date placeholder
@@ -323,7 +323,7 @@ The translated ICU message for locale `uk` would be:
 | `{number}`      | `{var0, number}`                       |
 | `{integer}`     | `{var0, number, integer}`              |
 | `{# ...}`       | `{var0, plural, other{# ...}}`         |
-| `{ordinal}`     | `{var0, selectordinal, other{#th}}`    |
+| `{ordinal}`     | `{var0, ordinal}`                      |
 | `{date-full}`   | `{var0, date, full}`                   |
 | `{date-long}`   | `{var0, date, long}`                   |
 | `{date-medium}` | `{var0, date, medium}`                 |
