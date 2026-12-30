@@ -70,12 +70,23 @@ func (i *ICUTranslator) TIK2ICUBuf(
 		switch token.Type {
 		case TokenTypeLiteral:
 			i.writeLiteral(token.String(tik.Raw), inPlural)
-		case TokenTypeText, TokenTypeTextWithGender:
+		case TokenTypeText:
 			pos := positionalIndex
 			positionalIndex++
 			i.write("{")
 			i.writePositionalPlaceholder(pos, "")
 			i.write("}")
+
+		case TokenTypeTextWithGender:
+			pos := positionalIndex
+			positionalIndex++
+
+			// Translations add the genders that change their text.
+			i.write("{") // Start select block.
+			i.writePositionalPlaceholder(pos, "_gender")
+			i.write(", select, other {{")
+			i.writePositionalPlaceholder(pos, "")
+			i.write("}}}") // Finish the name and both other and select blocks.
 
 		case TokenTypeInteger:
 			pos := positionalIndex

@@ -317,23 +317,23 @@ The translated ICU message for locale `uk` would be:
 
 ## ICU Encoding
 
-| TIK placeholder | ICU equivalent                         |
-| :-------------- | :------------------------------------- |
-| `{text}`        | `{var0}`                               |
-| `{name}`        | `{var0_gender, select, other{{var0}}}` |
-| `{number}`      | `{var0, number}`                       |
-| `{integer}`     | `{var0, number, integer}`              |
-| `{# ...}`       | `{var0, plural, other{# ...}}`         |
-| `{ordinal}`     | `{var0, ordinal}`                      |
-| `{date-full}`   | `{var0, date, full}`                   |
-| `{date-long}`   | `{var0, date, long}`                   |
-| `{date-medium}` | `{var0, date, medium}`                 |
-| `{date-short}`  | `{var0, date, short}`                  |
-| `{time-full}`   | `{var0, time, full}`                   |
-| `{time-long}`   | `{var0, time, long}`                   |
-| `{time-medium}` | `{var0, time, medium}`                 |
-| `{time-short}`  | `{var0, time, short}`                  |
-| `{currency}`    | `{var0, number, currency}`             |
+| TIK placeholder | ICU equivalent                          |
+| :-------------- | :-------------------------------------- |
+| `{text}`        | `{var0}`                                |
+| `{name}`        | `{var0_gender, select, other {{var0}}}` |
+| `{number}`      | `{var0, number}`                        |
+| `{integer}`     | `{var0, number, integer}`               |
+| `{# ...}`       | `{var0, plural, other {# ...}}`         |
+| `{ordinal}`     | `{var0, ordinal}`                       |
+| `{date-full}`   | `{var0, date, full}`                    |
+| `{date-long}`   | `{var0, date, long}`                    |
+| `{date-medium}` | `{var0, date, medium}`                  |
+| `{date-short}`  | `{var0, date, short}`                   |
+| `{time-full}`   | `{var0, time, full}`                    |
+| `{time-long}`   | `{var0, time, long}`                    |
+| `{time-medium}` | `{var0, time, medium}`                  |
+| `{time-short}`  | `{var0, time, short}`                   |
+| `{currency}`    | `{var0, number, currency}`              |
 
 The argument of `{currency}` carries both the amount and its currency. The ICU message doesn't name the currency.
 
@@ -346,7 +346,7 @@ The `...` stands for any content, meaning that the following TIK:
 Encodes to the following ICU:
 
 ```
-{var0, plural, other{# messages}} in {var1, plural, other{# groups}}
+{var0, plural, other {# messages}} in {var1, plural, other {# groups}}
 ```
 
 ### Literal Text
@@ -373,11 +373,7 @@ All placeholders use the `var` prefix followed by their zero-based positional in
 
 Generated ICU:
 ```
-By { var0, time, short }, { var1_gender, select,
-  other {{var1}}
-} received {var2, plural,
-  other {# emails}
-}.
+By {var0, time, short}, {var1_gender, select, other {{var1}}} received {var2, plural, other {# emails}}.
 ```
 
 Usage example in Go:

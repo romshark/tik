@@ -486,8 +486,16 @@ func TestICUTranslator(t *testing.T) {
 		"hello {var0} and {var1}",
 		`hello {text} and {text}`)
 	f(t,
-		"{var0} received the message",
+		"{var0_gender, select, other {{var0}}} received the message",
 		`{name} received the message`)
+	f(t,
+		"{var0} from {var1_gender, select, other {{var1}}} "+
+			"to {var2_gender, select, other {{var2}}}",
+		`{text} from {name} to {name}`)
+	f(t,
+		"{var0, plural, other "+
+			"{# messages from {var1_gender, select, other {{var1}}} '#'new}}",
+		`{# messages from {name} #new}`)
 	f(t,
 		"it''s {var0, date, long}, {var1, time, short}",
 		`it's {date-long}, {time-short}`)

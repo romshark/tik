@@ -43,7 +43,7 @@ func ExampleParser() {
 	// 44-55: "{time-full}" (time full)
 	//
 	// ICU Message:
-	// {var0} had {var1, plural, other {# messages}} on {var2, date, medium} at {var3, time, full}
+	// {var0_gender, select, other {{var0}}} had {var1, plural, other {# messages}} on {var2, date, medium} at {var3, time, full}
 }
 
 func ExampleParser_error() {
