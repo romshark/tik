@@ -284,7 +284,7 @@ An identifier that carries gender information (such as a person's name) is repre
 
 #### String Placeholders with Gender
 
-String placeholders `{name}` carry gender information in addition to their string value. This placeholder represents arbitrary string values and is used for names and identifiers to enable correct translation in gender-aware locales.
+String placeholders `{name}` carry gender information in addition to their string value, which enables correct translation in gender-aware locales. Use `{name}` for people, animals and things whose gender may change the sentence, and pass the gender that the name has in the reader's language. Use `{text}` for any other text: file names, email addresses, links, search terms, version numbers and so on.
 
 ```go
 reader.String(
